@@ -46,6 +46,11 @@ export function aliveCount(lobby: Lobby): number {
   return aliveSeats(lobby).length;
 }
 
+/** How many seats are already eliminated. */
+export function eliminatedCount(lobby: Lobby): number {
+  return lobby.seats.filter((s) => s.status === "eliminated").length;
+}
+
 /** Seconds left on a disconnect grace window. 0 when expired; null when not disconnected. */
 export function graceLeft(seat: Seat, nowTs: number): number | null {
   if (seat.status !== "disconnected" || seat.disconnectDeadline === null) return null;
