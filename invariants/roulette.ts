@@ -42,6 +42,18 @@ export function aliveSeats(lobby: Lobby): Seat[] {
   return lobby.seats.filter((s) => s.status === "alive");
 }
 
+export function aliveCount(lobby: Lobby): number {
+  return aliveSeats(lobby).length;
+}
+
+/** Seconds left on a disconnect grace window. 0 when expired; null when not disconnected. */
+export function graceLeft(seat: Seat, nowTs: number): number | null {
+  if (seat.status !== "disconnected" || seat.disconnectDeadline === null) return null;
+  if (!Number.isInteger(nowTs) || nowTs < 0) throw new Error("bad nowTs");
+  const left = seat.disconnectDeadline - nowTs;
+  return left > 0 ? left : 0;
+}
+
 /** Join before start. Buy-in is fixed. Stake is already inside `pot`. */
 export function join(lobby: Lobby, owner: string, amount: bigint): Lobby {
   assertName(owner);
