@@ -51,6 +51,11 @@ export function eliminatedCount(lobby: Lobby): number {
   return lobby.seats.filter((s) => s.status === "eliminated").length;
 }
 
+/** True when the lobby has reached MAX_SEATS seated players. */
+export function isLobbyFull(lobby: Lobby): boolean {
+  return lobby.seats.length >= MAX_SEATS;
+}
+
 /** Seconds left on a disconnect grace window. 0 when expired; null when not disconnected. */
 export function graceLeft(seat: Seat, nowTs: number): number | null {
   if (seat.status !== "disconnected" || seat.disconnectDeadline === null) return null;
