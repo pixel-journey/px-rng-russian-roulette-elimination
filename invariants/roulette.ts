@@ -64,6 +64,18 @@ export function graceLeft(seat: Seat, nowTs: number): number | null {
   return left > 0 ? left : 0;
 }
 
+/**
+ * True when claim would succeed: started, no winner yet, no disconnects,
+ * exactly one alive seat, and a non-empty pot.
+ */
+export function isClaimReady(lobby: Lobby): boolean {
+  if (!lobby.started) return false;
+  if (lobby.winner !== null) return false;
+  if (lobby.seats.some((s) => s.status === "disconnected")) return false;
+  if (aliveCount(lobby) !== 1) return false;
+  return lobby.pot > 0n;
+}
+
 /** Join before start. Buy-in is fixed. Stake is already inside `pot`. */
 export function join(lobby: Lobby, owner: string, amount: bigint): Lobby {
   assertName(owner);
