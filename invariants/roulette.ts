@@ -61,6 +61,11 @@ export function isEmptyLobby(lobby: Lobby): boolean {
   return lobby.seats.length === 0;
 }
 
+/** True when at least one seat is disconnected (grace window open or expired). */
+export function hasDisconnected(lobby: Lobby): boolean {
+  return lobby.seats.some((s) => s.status === "disconnected");
+}
+
 /** Seconds left on a disconnect grace window. 0 when expired; null when not disconnected. */
 export function graceLeft(seat: Seat, nowTs: number): number | null {
   if (seat.status !== "disconnected" || seat.disconnectDeadline === null) return null;
