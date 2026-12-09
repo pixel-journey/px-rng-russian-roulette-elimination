@@ -66,6 +66,11 @@ export function hasDisconnected(lobby: Lobby): boolean {
   return lobby.seats.some((s) => s.status === "disconnected");
 }
 
+/** True when the lobby has left the join phase. No broadcast. */
+export function isStarted(lobby: Lobby): boolean {
+  return lobby.started;
+}
+
 /** Seconds left on a disconnect grace window. 0 when expired; null when not disconnected. */
 export function graceLeft(seat: Seat, nowTs: number): number | null {
   if (seat.status !== "disconnected" || seat.disconnectDeadline === null) return null;
